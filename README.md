@@ -16,7 +16,6 @@ Desarrollado por **[@Shinobup](https://github.com/Shinobup)** en **C# · .NET 10
 
 Este repo es el **Paso 9 (spike técnico desechable)** de un proyecto personal de aprendizaje de arquitectura de software con metodología incremental (capas, puertos/adaptadores y ADRs). Su objetivo **no** es ser una app terminada, sino validar en pocas horas que **C# + WPF** soporta ventana transparente + animación + no robar foco + click-through antes de construir la app real. Su código no pasará al proyecto definitivo; sus hallazgos se convierten en reglas de diseño.
 
-> **Capturas / GIF:** *Pendiente de añadir.*
 
 ## Qué está implementado y funcionando hoy
 
