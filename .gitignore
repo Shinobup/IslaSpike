@@ -1,0 +1,42 @@
+# ── .NET / WPF ──────────────────────────────────────────────
+# Artefactos de compilación (se regeneran con `dotnet build`)
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+publish/
+out/
+
+# ── Visual Studio / VS Code / Rider ─────────────────────────
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+*.DotSettings.user
+*.binlog
+*.code-workspace
+
+# ── NuGet ───────────────────────────────────────────────────
+*.nupkg
+*.snupkg
+packages/
+project.lock.json
+project.assets.json
+
+# ── Varios ──────────────────────────────────────────────────
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ── Datos locales del spike ─────────────────────────────────
+# IslaSpike/tareas.json es tu lista personal. La app lo recrea con las
+# tareas de ejemplo si no existe; descomenta la línea para no publicarlo.
+# IslaSpike/tareas.json

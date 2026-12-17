@@ -1,0 +1,7 @@
+[
+  { "texto": "Hacer el wplace", "prioridad": "alta" },
+  { "texto": "Hacer el wplace en navegador Helium", "prioridad": "baja" },
+  { "texto": "Ordenar el escritorio", "prioridad": "alta" },
+  { "texto": "Leer 10 páginas", "prioridad": "alta" },
+  { "texto": "Estirar la espalda", "prioridad": "baja" }
+]

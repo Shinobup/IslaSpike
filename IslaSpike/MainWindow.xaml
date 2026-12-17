@@ -1,0 +1,177 @@
+<Window x:Class="IslaSpike.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="IslaSpike" Width="430" Height="310"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        ResizeMode="NoResize" WindowStartupLocation="Manual" Focusable="False">
+    <Grid>
+        <Border x:Name="Isla" CornerRadius="26" Background="#E61B1F2B" Padding="14,10,14,8" Margin="12"
+                Cursor="SizeAll"
+                MouseLeftButtonDown="Isla_MouseLeftButtonDown"
+                MouseMove="Isla_MouseMove"
+                MouseLeftButtonUp="Isla_MouseLeftButtonUp"
+                MouseLeave="Isla_MouseLeave">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.45" Color="#000000"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 0 · Burbuja de la mascota -->
+                <Border Grid.Row="0" Background="#FFF7F2E9" CornerRadius="14" Padding="10,7">
+                    <TextBlock x:Name="BubbleText" Text="¡Hola! Pulsa una tarea y desaparece."
+                               TextWrapping="Wrap" Foreground="#FF23262F" FontSize="12.5" FontFamily="Segoe UI"/>
+                </Border>
+
+                <!-- 1 · Tareas (máx. 3 visibles, altas primero) -->
+                <ItemsControl x:Name="TaskList" Grid.Row="1" Margin="0,8,0,0" VerticalAlignment="Top">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,4" CornerRadius="10" Padding="10,5" Cursor="Hand"
+                                    MouseLeftButtonDown="TaskItem_MouseLeftButtonDown">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#14FFFFFF"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#2EFFFFFF"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Ellipse Width="8" Height="8" VerticalAlignment="Center" Margin="0,0,9,0" Fill="{Binding Marca}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Texto}" Foreground="#FFF2F2F2" FontSize="13"
+                                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="2" Text="✓" Foreground="#44FFFFFF" FontSize="12"
+                                               VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- 2 · Desborde (••• N más) -->
+                <TextBlock x:Name="OverflowText" Grid.Row="2" Text="" Foreground="#A6FFFFFF" FontSize="11.5"
+                           Margin="2,0,0,2" FontFamily="Segoe UI"/>
+
+                <!-- 3 · Pasillo de la mascota -->
+                <Canvas x:Name="PetLane" Grid.Row="3" Height="64" ClipToBounds="True" Margin="0,2,0,0">
+                    <Ellipse x:Name="PetShadow" Width="46" Height="10" Canvas.Left="13" Canvas.Top="50" Opacity="0.85">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush>
+                                <GradientStop Color="#99000000" Offset="0"/>
+                                <GradientStop Color="#00000000" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <Canvas x:Name="Pet" Width="64" Height="56" Canvas.Left="0" Canvas.Top="0" RenderTransformOrigin="0.5,0.92">
+                        <Canvas.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="PetFlip" ScaleX="1" ScaleY="1"/>
+                                <TranslateTransform x:Name="PetMove" X="4" Y="0"/>
+                            </TransformGroup>
+                        </Canvas.RenderTransform>
+
+                        <!-- cola -->
+                        <Path Data="M 51,40 C 62,38 63,26 57,23" Stroke="#E0883F" StrokeThickness="5"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+
+                        <!-- orejas -->
+                        <Polygon Points="12,22 16,3 30,15">
+                            <Polygon.Fill>
+                                <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                                    <GradientStop Color="#D9823C" Offset="0"/>
+                                    <GradientStop Color="#F8B672" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Polygon.Fill>
+                        </Polygon>
+                        <Polygon Points="16,19 18,8 26,15" Fill="#E795A0"/>
+
+                        <Polygon Points="52,22 48,3 34,15">
+                            <Polygon.Fill>
+                                <LinearGradientBrush StartPoint="1,1" EndPoint="0,0">
+                                    <GradientStop Color="#D9823C" Offset="0"/>
+                                    <GradientStop Color="#F8B672" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Polygon.Fill>
+                        </Polygon>
+                        <Polygon Points="48,19 46,8 38,15" Fill="#E795A0"/>
+
+                        <!-- cuerpo / cabeza con volumen -->
+                        <Ellipse Canvas.Left="6" Canvas.Top="12" Width="52" Height="42">
+                            <Ellipse.Fill>
+                                <RadialGradientBrush GradientOrigin="0.32,0.22" Center="0.38,0.30" RadiusX="0.78" RadiusY="0.82">
+                                    <GradientStop Color="#FFECC2" Offset="0"/>
+                                    <GradientStop Color="#F6AC60" Offset="0.55"/>
+                                    <GradientStop Color="#C4762F" Offset="1"/>
+                                </RadialGradientBrush>
+                            </Ellipse.Fill>
+                        </Ellipse>
+
+                        <!-- brillo especular -->
+                        <Ellipse Canvas.Left="14" Canvas.Top="15" Width="15" Height="7" Fill="#66FFFFFF" RenderTransformOrigin="0.5,0.5">
+                            <Ellipse.RenderTransform>
+                                <RotateTransform Angle="-16"/>
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+
+                        <!-- panza -->
+                        <Ellipse Canvas.Left="22" Canvas.Top="34" Width="20" Height="14" Fill="#40FFF4DC"/>
+
+                        <!-- mejillas -->
+                        <Ellipse Canvas.Left="11" Canvas.Top="37" Width="9" Height="5" Fill="#55FF8FA3"/>
+                        <Ellipse Canvas.Left="44" Canvas.Top="37" Width="9" Height="5" Fill="#55FF8FA3"/>
+
+                        <!-- ojos con brillo (se cierran con EyesScale) -->
+                        <Canvas x:Name="EyesGroup" Width="64" Height="56" RenderTransformOrigin="0.5,0.58">
+                            <Canvas.RenderTransform>
+                                <ScaleTransform x:Name="EyesScale" ScaleX="1" ScaleY="1"/>
+                            </Canvas.RenderTransform>
+                            <Ellipse Canvas.Left="21" Canvas.Top="26" Width="7" Height="11" Fill="#FF2B2B2B"/>
+                            <Ellipse Canvas.Left="36" Canvas.Top="26" Width="7" Height="11" Fill="#FF2B2B2B"/>
+                            <Ellipse Canvas.Left="23" Canvas.Top="28.5" Width="2.4" Height="3" Fill="#E6FFFFFF"/>
+                            <Ellipse Canvas.Left="38" Canvas.Top="28.5" Width="2.4" Height="3" Fill="#E6FFFFFF"/>
+                        </Canvas>
+
+                        <!-- nariz -->
+                        <Polygon Points="30,38 34,38 32,41" Fill="#D77A87"/>
+
+                        <!-- boquita -->
+                        <Path Data="M 32,41 Q 29.5,44 27,42 M 32,41 Q 34.5,44 37,42" Stroke="#FF6B3E1F" StrokeThickness="1.3"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+
+                        <!-- patitas -->
+                        <Ellipse Canvas.Left="15" Canvas.Top="48" Width="14" Height="8" Fill="#FFE3AE">
+                            <Ellipse.RenderTransform>
+                                <TranslateTransform x:Name="FootLeftMove" Y="0"/>
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                        <Ellipse Canvas.Left="35" Canvas.Top="48" Width="14" Height="8" Fill="#FFE3AE">
+                            <Ellipse.RenderTransform>
+                                <TranslateTransform x:Name="FootRightMove" Y="0"/>
+                            </Ellipse.RenderTransform>
+                        </Ellipse>
+                    </Canvas>
+                </Canvas>
+
+                <!-- 4 · Medición propia -->
+                <TextBlock x:Name="MetricsText" Grid.Row="4" Text="CPU …" Foreground="#88FFFFFF" FontSize="10"
+                           HorizontalAlignment="Right" Margin="0,2,2,0"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
